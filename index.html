@@ -246,7 +246,7 @@ function row(i){const p=pr(i.id),c=(TY[i.t]||['#888'])[0];return`<div class="it 
 <span class="stp" role="group" aria-label="Счётчик прочтений"><button data-a="dec" aria-label="Меньше">−</button><span>${p.c}</span><button data-a="inc" aria-label="Больше">+</button></span>
 <span class="sp"></span><button class="ib${p.o?' on':''}" data-a="own" aria-pressed="${!!p.o}" title="В моей коллекции" aria-label="В моей коллекции">${BM}</button><button class="ib" data-a="edit" title="Изменить" aria-label="Изменить">${PE}</button></div></div>`}
 function draw(){stats();let h='';
-E.forEach((nm,e)=>{const all=S.items.filter(i=>i.e==e),v=all.filter(vis).sort((a,b)=>a.y-b.y);if(active()&&!v.length)return;const d=all.filter(i=>pr(i.id).s==2).length,isO=active()?true:!!open[e];
+E.forEach((nm,e)=>{const all=S.items.filter(i=>i.e==e),v=all.filter(vis);if(active()&&!v.length)return;const d=all.filter(i=>pr(i.id).s==2).length,isO=active()?true:!!open[e];
 h+=`<details class="era" data-e="${e}"${isO?' open':''}><summary><h2>${nm}</h2><small>${active()?v.length+' найдено · ':''}${d} / ${all.length}</small><div class="bar" aria-hidden="true"><i style="width:${pct(d,all.length)}%"></i></div></summary>${v.length?v.map(row).join(''):'<div class="empty">В этой эпохе нет произведений по выбранным условиям.</div>'}</details>`});
 $('#list').innerHTML=h||'<div class="empty">Ничего не найдено. Сбросьте фильтры или добавьте произведение кнопкой «Добавить».</div>'}
 $('#list').addEventListener('click',ev=>{const s=ev.target.closest('summary');if(s){ev.preventDefault();const d=s.parentNode,e=d.dataset.e;if(!active()){open[e]=!open[e];d.open=open[e]}return}
